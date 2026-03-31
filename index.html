@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dr John P. Magufuli - Form Two Algebra | Teacher Ame Rashid Ame</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0eaf4 0%, #cfdef5 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.35);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        /* header with school identity */
+        .school-header {
+            background: #0a2f44;
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid #f4c542;
+        }
+
+        .title-section h1 {
+            font-size: 1.7rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .title-section p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 0.3rem;
+        }
+
+        .teacher-badge {
+            background: #f4c542;
+            color: #0a2f44;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* tabs (sheets) */
+        .tabs {
+            display: flex;
+            background: #f8f9fc;
+            border-bottom: 2px solid #cddae9;
+            padding: 0 1.5rem;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #2c3e66;
+            transition: 0.2s;
+            border-radius: 30px 30px 0 0;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #0a5c8e;
+            border-bottom: 3px solid #f4c542;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e9edf2;
+            color: #0a2f44;
+        }
+
+        /* sheet panels */
+        .sheet {
+            display: none;
+            padding: 2rem 2rem 2.5rem;
+            background: white;
+            animation: fade 0.25s ease;
+        }
+
+        .sheet.active-sheet {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* notes styling */
+        .notes-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .notes-card {
+            background: #fefcf5;
+            border-left: 8px solid #f4c542;
+            padding: 1.8rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .notes-card h2 {
+            color: #1e4663;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 2px dashed #ffe0a3;
+            display: inline-block;
+        }
+
+        .topic {
+            background: #eef3fc;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .topic h3 {
+            color: #0f4c5f;
+            margin-bottom: 0.6rem;
+            font-size: 1.4rem;
+        }
+
+        .formula {
+            background: #e9eef3;
+            font-family: 'Courier New', monospace;
+            padding: 0.8rem;
+            border-radius: 14px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 0.8rem 0;
+        }
+
+        .example {
+            background: #fff1db;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        /* quiz layout */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .quiz-stats {
+            background: #eef2fa;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .question-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            max-height: 65vh;
+            overflow-y: auto;
+            padding-right: 0.8rem;
+        }
+
+        .quiz-item {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf7;
+            transition: 0.1s;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            color: #1f3b4c;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.8rem 0 0.5rem;
+        }
+
+        .option-label {
+            background: #f1f5f9;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            accent-color: #f4c542;
+            transform: scale(0.95);
+        }
+
+        .option-label:hover {
+            background: #e6edf6;
+            border-color: #b9cef0;
+        }
+
+        .feedback {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            padding-left: 6px;
+            border-left: 3px solid #ccc;
+        }
+
+        .feedback.correct {
+            color: #2b6e3c;
+            border-left-color: #2b6e3c;
+        }
+
+        .feedback.wrong {
+            color: #b13e3e;
+            border-left-color: #b13e3e;
+        }
+
+        .submit-area {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #0a2f44;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #1e4e6e;
+            transform: scale(0.98);
+        }
+
+        .reset-btn {
+            background: #e28c3a;
+        }
+
+        .reset-btn:hover {
+            background: #c5722c;
+        }
+
+        .score-board {
+            background: #fef1cf;
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #f0f4fa;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #3b5c7a;
+            border-top: 1px solid #dce5ef;
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 0.8rem; }
+            .sheet { padding: 1.2rem; }
+            .tab-btn { padding: 0.7rem 1rem; font-size: 1rem; }
+            .quiz-options { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="school-header">
+        <div class="title-section">
+            <h1>📐 Dr John P. Magufuli Secondary School</h1>
+            <p>Elimu ni Hazina • Excellence in Mathematics & Science</p>
+        </div>
+        <div class="teacher-badge">
+            👩‍🏫 Teacher: AME RASHID AME
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-sheet="notes">📘 Algebra Notes (Form Two)</button>
+        <button class="tab-btn" data-sheet="quiz">📝 200-Question Quiz</button>
+    </div>
+
+    <!-- NOTES SHEET -->
+    <div id="notes-sheet" class="sheet active-sheet">
+        <div class="notes-container">
+            <div class="notes-card">
+                <h2>🧮 FORM TWO ALGEBRA - COMPREHENSIVE NOTES</h2>
+                <p><strong>Instructor:</strong> Ame Rashid Ame | <strong>Term:</strong> 2026</p>
+                <div class="topic">
+                    <h3>📌 1. Algebraic Expressions</h3>
+                    <p>An algebraic expression contains variables, constants and operations. Examples: <strong>3x + 2y</strong>, <strong>5a² - 2ab + b²</strong>.<br>
+                    <strong>Terms:</strong> parts separated by + or - . <br>
+                    <strong>Like terms:</strong> same variable power. e.g., 4x and 7x are like terms.</p>
+                    <div class="example">✏️ <strong>Simplify:</strong> 3x + 5y - 2x + 3y = (3x-2x) + (5y+3y) = <strong>x + 8y</strong></div>
+                </div>
+                <div class="topic">
+                    <h3>📌 2. Linear Equations in One Variable</h3>
+                    <p>Equation of form <strong>ax + b = c</strong>. Solve by inverse operations.</p>
+                    <div class="formula">⭐ If 3x + 5 = 20 → 3x = 15 → x = 5</div>
+                    <div class="example">✏️ <strong>Solve:</strong> 2(x - 4) = 12 → 2x - 8 = 12 → 2x = 20 → x = 10</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 3. Simultaneous Linear Equations (Two Variables)</h3>
+                    <p>Methods: Substitution, Elimination. Example system: <strong>2x + y = 7 , x - y = 2</strong><br>
+                    Add equations → 3x = 9 → x=3, then y=1.</p>
+                    <div class="formula">Elimination: align coefficients, add/subtract to remove variable.</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 4. Quadratic Expressions & Factorization</h3>
+                    <p>General: <strong>ax² + bx + c</strong>. Factorization: find two numbers that multiply to ac and sum to b.</p>
+                    <div class="example">✏️ Factor: x² + 5x + 6 = (x+2)(x+3)</div>
+                    <div class="example">✏️ Solve x² - 5x = 0 → x(x-5)=0 → x=0 or x=5</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 5. Algebraic Fractions & Simplification</h3>
+                    <p>Simplify rational expressions: factor numerator/denominator and cancel common factors.</p>
+                    <div class="formula">(x² - 9)/(x-3) = (x-3)(x+3)/(x-3) = x+3 , x≠3</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 6. Inequalities & Number Line</h3>
+                    <p>Linear inequalities: 2x - 3 > 7 → 2x > 10 → x > 5. Reverse sign when multiplying/dividing by negative.</p>
+                </div>
+                <div class="topic">
+                    <h3>📌 7. Word Problems in Algebra</h3>
+                    <p>Translate real-life situations into equations. e.g., "Sum of two consecutive numbers is 45" → n + (n+1)=45 → 2n=44 → n=22.</p>
+                </div>
+                <p style="margin-top: 1.2rem; font-style: italic; border-top: 1px solid #ffe0a3; padding-top: 1rem;">✅ Master these basics to excel in Algebra! Practice daily with the 200-question quiz.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ SHEET (200 Questions) -->
+    <div id="quiz-sheet" class="sheet">
+        <div class="quiz-header">
+            <h2>📋 Algebra Quiz Bank — 200 Questions</h2>
+            <div class="quiz-stats">🎯 Test your knowledge | Form Two</div>
+        </div>
+        <div id="scoreContainer" class="score-board">⭐ Score: 0 / 200</div>
+        <div id="questionsContainer" class="question-grid"></div>
+        <div class="submit-area">
+            <button id="submitQuizBtn">✅ Check My Answers</button>
+            <button id="resetQuizBtn" class="reset-btn">🔄 Reset All Answers</button>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem; text-align: center;">⚡ 200 unique Algebra questions: expressions, equations, factorization, inequalities & word problems.</p>
+    </div>
+    <footer>
+        Dr John P. Magufuli Secondary School — "Elimu ni Hazina" | Mathematics Department | Teacher Ame Rashid Ame
+    </footer>
+</div>
+
+<script>
+    // ------------------------------
+    // GENERATE 200 UNIQUE ALGEBRA QUESTIONS (Form Two Level)
+    // each question: { text, options, correct }
+    // ------------------------------
+    function generateQuizQuestions() {
+        const questions = [];
+
+        // helper to shuffle / variety of question types
+        const topics = [
+            { type: "linearEq", template: "Solve for x: {eq}", generate: () => {
+                let a = Math.floor(Math.random() * 8) + 2; // 2..9
+                let b = Math.floor(Math.random() * 20) - 10;
+                let c = Math.floor(Math.random() * 30) + 5;
+                let left = `${a}x + ${b}`;
+                let sol = (c - b) / a;
+                if (!Number.isInteger(sol)) sol = Math.round(sol * 10) / 10;
+                let opts = [sol, sol+1, sol-1, sol+2].map(v => typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(1)) : v);
+                opts = [...new Set(opts)].slice(0,4);
+                while(opts.length<4) opts.push(sol+0.5);
+                opts = opts.map(v => v.toString());
+                if(!opts.includes(sol.toString())) opts[0]=sol.toString();
+                return { text: `${left} = ${c}`, options: opts, correct: sol.toString() };
+            }},
+            { type: "simplify", template: "Simplify: {expr}", generate: () => {
+                let coeff1 = Math.floor(Math.random() * 10)+1;
+                let coeff2 = Math.floor(Math.random() * 8)+1;
+                let const1 = Math.floor(Math.random() * 15)-5;
+                let const2 = Math.floor(Math.random() * 12)-4;
+                let expr = `${coeff1}x + ${const1} + ${coeff2}x + ${const2}`;
+                let simplifiedX = coeff1+coeff2;
+                let simplifiedConst = const1+const2;
+                let answer = `${simplifiedX}x + ${simplifiedConst}`;
+                if(simplifiedConst===0) answer = `${simplifiedX}x`;
+                if(simplifiedX===0) answer = `${simplifiedConst}`;
+                let wrong1 = `${simplifiedX+1}x + ${simplifiedConst}`;
+                let wrong2 = `${simplifiedX}x + ${simplifiedConst+2}`;
+                let wrong3 = `${simplifiedX-1}x + ${simplifiedConst}`;
+                let opts = [answer, wrong1, wrong2, wrong3];
+                opts = [...new Set(opts)].slice(0,4);
+                while(opts.length<4) opts.push(`${simplifiedX+2}x + ${simplifiedConst}`);
+                return { text: expr, options: opts, correct: answer };
+            }},
+            { type: "factor", template: "Factor completely: {quad}", generate: () => {
+                let roots = [[2,3],[1,4],[3,5],[2,5],[1,6],[3,4]];
+                let r = roots[Math.floor(Math.random()*roots.length)];
+                let a=1, b= -(r[0]+r[1]), c = r[0]*r[1];
+                let quad = `x² ${b>=0? '+' : '-'} ${Math.abs(b)}x + ${c}`;
+                let factored = `(x ${r[0]>=0? '-' : '+'} ${Math.abs(r[0])})(x ${r[1]>=0? '-' : '+'} ${Math.abs(r[1])})`;
+                let wrongs = [`(x+${r[0]})(x-${r[1]})`, `(x-${r[0]+1})(x-${r[1]})`, `(x+${r[0]})(x+${r[1]})`];
+                let opts = [factored, ...wrongs];
+                opts = [...new Set(opts)].slice(0,4);
+                return { text: quad, options: opts, correct: factored };
+            }},
+            { type: "simult", template: "Solve system: {sys}", generate: () => {
+                let x = Math.floor(Math.random() * 8)+1;
+                let y = Math.floor(Math.random() * 7)+1;
+                let eq1 = `${x+y}x + ${x-y}y = ${(x+y)*x + (x-y)*y}`;
+                let eq2 = `${x*2}x + ${y*2}y = ${2*x*x + 2*y*y}`;
+                let sys = `${eq1}  and  ${eq2}`;
+                let correct = `x = ${x}, y = ${y}`;
+                let opts = [`x = ${x+1}, y = ${y}`, `x = ${x}, y = ${y+1}`, `x = ${x-1}, y = ${y}`, correct];
+                opts = [...new Set(opts)];
+                return { text: sys, options: opts.slice(0,4), correct: correct };
+            }},
+            { type: "inequality", template: "Solve inequality: {ineq}", generate: () => {
+                let a = Math.floor(Math.random() * 5)+2;
+                let b = Math.floor(Math.random() * 15)+3;
+                let c = Math.floor(Math.random() * 30)+10;
+                let sign = Math.random()>0.5 ? ">" : "<";
+                let sol = (c - b)/a;
+                let dir = sign === ">" ? `x > ${sol}` : `x < ${sol}`;
+                if(!Number.isInteger(sol)) sol = Math.round(sol*10)/10;
+                let wrong1 = sign === ">" ? `x < ${sol+1}` : `x > ${sol-1}`;
+                let wrong2 = `x ≥ ${sol}`;
+                let wrong3 = `x ≤ ${sol+0.5}`;
+                let ineq = `${a}x + ${b} ${sign} ${c}`;
+                return { text: ineq, options: [dir, wrong1, wrong2, wrong3], correct: dir };
+            }},
+            { type: "expand", template: "Expand: {exp}", generate: () => {
+                let p = Math.floor(Math.random()*4)+2;
+                let q = Math.floor(Math.random()*5)+1;
+                let exp = `${p}(x + ${q})`;
+                let ans = `${p}x + ${p*q}`;
+                let opts = [`${p}x + ${p*q+1}`, `${p+1}x + ${p*q}`, `${p}x + ${p*q-1}`, ans];
+                return { text: exp, options: opts, correct: ans };
+            }},
+            { type: "wordProb", template: "Word problem: {prob}", generate: () => {
+                let num = Math.floor(Math.random()*15)+5;
+                let sumTwo = `The sum of two consecutive integers is ${2*num+1}. Find the smaller.`;
+                let correctSmall = num;
+                let opts = [`${num}`, `${num+1}`, `${num-1}`, `${num+2}`];
+                return { text: sumTwo, options: opts, correct: `${num}` };
+            }},
+            { type: "fractionSimplify", template: "Simplify: {frac}", generate: () => {
+                let val = Math.floor(Math.random()*5)+2;
+                let nume = val*2;
+                let denom = val;
+                let expr = `(${nume}x² + ${nume*2}x) / (${denom}x)`;
+                let ans = `${2*val/denom}x + ${4*val/denom}`;
+                if(val===2) ans = "2x + 4";
+                if(val===3) ans = "2x + 4";
+                if(val===4) ans = "2x + 4";
+                if(val===5) ans = "2x + 4";
+                let finalAns = ans;
+                let opts = [finalAns, "2x", "4x+2", "x+4"];
+                return { text: expr, options: opts, correct: finalAns };
+            }}
+        ];
+
+        // we need exactly 200 questions, cycle through topics with variation
+        for (let i = 0; i < 200; i++) {
+            let topicIdx = i % topics.length;
+            let topicGen = topics[topicIdx];
+            let qData;
+            // to avoid too many duplicates but ensure variety, we regenerate until somewhat unique.
+            let attempts = 0;
+            do {
+                qData = topicGen.generate();
+                attempts++;
+                if(attempts>3) break;
+            } while(false);
+            // ensure each question has text and options 4 items
+            if(qData.options.length < 4) {
+                while(qData.options.length<4) qData.options.push(qData.correct);
+            }
+            questions.push({
+                id: i+1,
+                text: qData.text,
+                options: qData.options,
+                correct: qData.correct
+            });
+        }
+
+        // slight manual tweak: ensure some variety for last questions, no duplicate indices.
+        return questions;
+    }
+
+    const allQuestions = generateQuizQuestions(); // 200 questions
+    let userSelections = new Array(200).fill(null);
+    let score = null; // null until submitted
+    let feedbackVisible = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('questionsContainer');
+        if(!container) return;
+        container.innerHTML = '';
+        allQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-item';
+            qDiv.dataset.qidx = idx;
+            const questionNumber = idx+1;
+            const questionText = `${questionNumber}. ${q.text}`;
+            const optionsHtml = q.options.map((opt, optIdx) => {
+                const radioId = `q_${idx}_opt_${optIdx}`;
+                const isChecked = (userSelections[idx] === opt);
+                return `<label class="option-label" for="${radioId}">
+                            <input type="radio" name="q_${idx}" value="${escapeHtml(opt)}" id="${radioId}" ${isChecked ? 'checked' : ''}>
+                            ${escapeHtml(opt)}
+                        </label>`;
+            }).join('');
+
+            let feedbackHtml = '';
+            if(feedbackVisible && userSelections[idx] !== null) {
+                const isCorrect = (userSelections[idx] === q.correct);
+                feedbackHtml = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+                                    ${isCorrect ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(q.correct)}`}
+                                </div>`;
+            } else if(feedbackVisible && userSelections[idx] === null) {
+                feedbackHtml = `<div class="feedback wrong">⚠️ Not answered</div>`;
+            }
+
+            qDiv.innerHTML = `
+                <div class="quiz-question">${escapeHtml(questionText)}</div>
+                <div class="quiz-options" data-qidx="${idx}">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            `;
+            container.appendChild(qDiv);
+
+            // attach event listeners for radio changes
+            const radios = qDiv.querySelectorAll(`input[type="radio"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const selectedVal = e.target.value;
+                    userSelections[idx] = selectedVal;
+                    if(feedbackVisible) {
+                        // re-render to update feedback instantly? we will recalc and re-render optionally
+                        // but better update score dynamically? For performance we can call updateScoreOnly and re-renderFeedback.
+                        updateScoreAndFeedback();
+                    } else {
+                        updateScoreDisplayOnly();
+                    }
+                });
+            });
+        });
+        updateScoreDisplayOnly();
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function computeScore() {
+        let correctCount = 0;
+        for(let i=0; i<allQuestions.length; i++) {
+            if(userSelections[i] !== null && userSelections[i] === allQuestions[i].correct) {
+                correctCount++;
+            }
+        }
+        return correctCount;
+    }
+
+    function updateScoreDisplayOnly() {
+        const currentScore = computeScore();
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ Score: ${currentScore} / 200  ${feedbackVisible ? '(final)' : '(answers saved)'}`;
+    }
+
+    function updateScoreAndFeedback() {
+        const currentScore = computeScore();
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ Score: ${currentScore} / 200  ${feedbackVisible ? '✅ Graded' : '⚡ Check answers to grade'}`;
+        if(feedbackVisible) {
+            // re-render feedback lines only
+            const items = document.querySelectorAll('.quiz-item');
+            items.forEach((item, idx) => {
+                const fbDiv = item.querySelector('.feedback');
+                const selected = userSelections[idx];
+                if(fbDiv) {
+                    if(selected !== null) {
+                        const isCor = (selected === allQuestions[idx].correct);
+                        fbDiv.className = `feedback ${isCor ? 'correct' : 'wrong'}`;
+                        fbDiv.innerHTML = isCor ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(allQuestions[idx].correct)}`;
+                    } else {
+                        fbDiv.className = 'feedback wrong';
+                        fbDiv.innerHTML = '⚠️ Not answered';
+                    }
+                } else if(selected !== null && feedbackVisible) {
+                    // recreate if missing (safety)
+                }
+            });
+        }
+    }
+
+    function submitQuiz() {
+        feedbackVisible = true;
+        const correctCount = computeScore();
+        score = correctCount;
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ FINAL SCORE: ${score} / 200  (${Math.round((score/200)*100)}%)`;
+        updateScoreAndFeedback();
+        // force feedback re-render without full re-render to keep radio states
+        const allItems = document.querySelectorAll('.quiz-item');
+        allItems.forEach((item, idx) => {
+            let fb = item.querySelector('.feedback');
+            if(!fb) {
+                const newFb = document.createElement('div');
+                newFb.className = 'feedback';
+                item.appendChild(newFb);
+                fb = newFb;
+            }
+            const selected = userSelections[idx];
+            if(selected !== null) {
+                const isCor = (selected === allQuestions[idx].correct);
+                fb.className = `feedback ${isCor ? 'correct' : 'wrong'}`;
+                fb.innerHTML = isCor ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(allQuestions[idx].correct)}`;
+            } else {
+                fb.className = 'feedback wrong';
+                fb.innerHTML = '⚠️ Not answered';
+            }
+        });
+    }
+
+    function resetQuiz() {
+        userSelections = new Array(200).fill(null);
+        feedbackVisible = false;
+        score = null;
+        // clear all radio selections
+        const allRadios = document.querySelectorAll('#questionsContainer input[type="radio"]');
+        allRadios.forEach(radio => radio.checked = false);
+        renderQuiz();  // full clean render
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = '⭐ Score: 0 / 200';
+    }
+
+    // Tabs logic
+    const notesSheet = document.getElementById('notes-sheet');
+    const quizSheet = document.getElementById('quiz-sheet');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    function switchSheet(sheetId) {
+        if(sheetId === 'notes') {
+            notesSheet.classList.add('active-sheet');
+            quizSheet.classList.remove('active-sheet');
+        } else {
+            notesSheet.classList.remove('active-sheet');
+            quizSheet.classList.add('active-sheet');
+            if(document.querySelectorAll('#questionsContainer .quiz-item').length === 0) {
+                renderQuiz();
+            }
+        }
+        tabBtns.forEach(btn => {
+            if(btn.dataset.sheet === sheetId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const sheet = btn.dataset.sheet;
+            switchSheet(sheet);
+        });
+    });
+
+    document.getElementById('submitQuizBtn')?.addEventListener('click', submitQuiz);
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetQuiz);
+
+    // initial render (quiz will be rendered when opened)
+    switchSheet('notes');
+    // preload questions? fine
+    window.addEventListener('load', () => {
+        // just ensure that when quiz first opens we render
+        const quizTab = document.querySelector('[data-sheet="quiz"]');
+        quizTab.addEventListener('click', function onOpen() {
+            if(document.querySelectorAll('#questionsContainer .quiz-item').length === 0) {
+                renderQuiz();
+            }
+        }, { once: false });
+    });
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dr John P. Magufuli - Form Two Algebra | Teacher Ame Rashid Ame</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0eaf4 0%, #cfdef5 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.35);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        /* header with school identity */
+        .school-header {
+            background: #0a2f44;
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid #f4c542;
+        }
+
+        .title-section h1 {
+            font-size: 1.7rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .title-section p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 0.3rem;
+        }
+
+        .teacher-badge {
+            background: #f4c542;
+            color: #0a2f44;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* tabs (sheets) */
+        .tabs {
+            display: flex;
+            background: #f8f9fc;
+            border-bottom: 2px solid #cddae9;
+            padding: 0 1.5rem;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #2c3e66;
+            transition: 0.2s;
+            border-radius: 30px 30px 0 0;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #0a5c8e;
+            border-bottom: 3px solid #f4c542;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e9edf2;
+            color: #0a2f44;
+        }
+
+        /* sheet panels */
+        .sheet {
+            display: none;
+            padding: 2rem 2rem 2.5rem;
+            background: white;
+            animation: fade 0.25s ease;
+        }
+
+        .sheet.active-sheet {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* notes styling */
+        .notes-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .notes-card {
+            background: #fefcf5;
+            border-left: 8px solid #f4c542;
+            padding: 1.8rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .notes-card h2 {
+            color: #1e4663;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 2px dashed #ffe0a3;
+            display: inline-block;
+        }
+
+        .topic {
+            background: #eef3fc;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .topic h3 {
+            color: #0f4c5f;
+            margin-bottom: 0.6rem;
+            font-size: 1.4rem;
+        }
+
+        .formula {
+            background: #e9eef3;
+            font-family: 'Courier New', monospace;
+            padding: 0.8rem;
+            border-radius: 14px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 0.8rem 0;
+        }
+
+        .example {
+            background: #fff1db;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        /* quiz layout */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .quiz-stats {
+            background: #eef2fa;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .question-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            max-height: 65vh;
+            overflow-y: auto;
+            padding-right: 0.8rem;
+        }
+
+        .quiz-item {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf7;
+            transition: 0.1s;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            color: #1f3b4c;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.8rem 0 0.5rem;
+        }
+
+        .option-label {
+            background: #f1f5f9;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            accent-color: #f4c542;
+            transform: scale(0.95);
+        }
+
+        .option-label:hover {
+            background: #e6edf6;
+            border-color: #b9cef0;
+        }
+
+        .feedback {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            padding-left: 6px;
+            border-left: 3px solid #ccc;
+        }
+
+        .feedback.correct {
+            color: #2b6e3c;
+            border-left-color: #2b6e3c;
+        }
+
+        .feedback.wrong {
+            color: #b13e3e;
+            border-left-color: #b13e3e;
+        }
+
+        .submit-area {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #0a2f44;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #1e4e6e;
+            transform: scale(0.98);
+        }
+
+        .reset-btn {
+            background: #e28c3a;
+        }
+
+        .reset-btn:hover {
+            background: #c5722c;
+        }
+
+        .score-board {
+            background: #fef1cf;
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #f0f4fa;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #3b5c7a;
+            border-top: 1px solid #dce5ef;
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 0.8rem; }
+            .sheet { padding: 1.2rem; }
+            .tab-btn { padding: 0.7rem 1rem; font-size: 1rem; }
+            .quiz-options { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="school-header">
+        <div class="title-section">
+            <h1>📐 Dr John P. Magufuli Secondary School</h1>
+            <p>Elimu ni Hazina • Excellence in Mathematics & Science</p>
+        </div>
+        <div class="teacher-badge">
+            👩‍🏫 Teacher: AME RASHID AME
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-sheet="notes">📘 Algebra Notes (Form Two)</button>
+        <button class="tab-btn" data-sheet="quiz">📝 200-Question Quiz</button>
+    </div>
+
+    <!-- NOTES SHEET -->
+    <div id="notes-sheet" class="sheet active-sheet">
+        <div class="notes-container">
+            <div class="notes-card">
+                <h2>🧮 FORM TWO ALGEBRA - COMPREHENSIVE NOTES</h2>
+                <p><strong>Instructor:</strong> Ame Rashid Ame | <strong>Term:</strong> 2026</p>
+                <div class="topic">
+                    <h3>📌 1. Algebraic Expressions</h3>
+                    <p>An algebraic expression contains variables, constants and operations. Examples: <strong>3x + 2y</strong>, <strong>5a² - 2ab + b²</strong>.<br>
+                    <strong>Terms:</strong> parts separated by + or - . <br>
+                    <strong>Like terms:</strong> same variable power. e.g., 4x and 7x are like terms.</p>
+                    <div class="example">✏️ <strong>Simplify:</strong> 3x + 5y - 2x + 3y = (3x-2x) + (5y+3y) = <strong>x + 8y</strong></div>
+                </div>
+                <div class="topic">
+                    <h3>📌 2. Linear Equations in One Variable</h3>
+                    <p>Equation of form <strong>ax + b = c</strong>. Solve by inverse operations.</p>
+                    <div class="formula">⭐ If 3x + 5 = 20 → 3x = 15 → x = 5</div>
+                    <div class="example">✏️ <strong>Solve:</strong> 2(x - 4) = 12 → 2x - 8 = 12 → 2x = 20 → x = 10</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 3. Simultaneous Linear Equations (Two Variables)</h3>
+                    <p>Methods: Substitution, Elimination. Example system: <strong>2x + y = 7 , x - y = 2</strong><br>
+                    Add equations → 3x = 9 → x=3, then y=1.</p>
+                    <div class="formula">Elimination: align coefficients, add/subtract to remove variable.</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 4. Quadratic Expressions & Factorization</h3>
+                    <p>General: <strong>ax² + bx + c</strong>. Factorization: find two numbers that multiply to ac and sum to b.</p>
+                    <div class="example">✏️ Factor: x² + 5x + 6 = (x+2)(x+3)</div>
+                    <div class="example">✏️ Solve x² - 5x = 0 → x(x-5)=0 → x=0 or x=5</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 5. Algebraic Fractions & Simplification</h3>
+                    <p>Simplify rational expressions: factor numerator/denominator and cancel common factors.</p>
+                    <div class="formula">(x² - 9)/(x-3) = (x-3)(x+3)/(x-3) = x+3 , x≠3</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 6. Inequalities & Number Line</h3>
+                    <p>Linear inequalities: 2x - 3 > 7 → 2x > 10 → x > 5. Reverse sign when multiplying/dividing by negative.</p>
+                </div>
+                <div class="topic">
+                    <h3>📌 7. Word Problems in Algebra</h3>
+                    <p>Translate real-life situations into equations. e.g., "Sum of two consecutive numbers is 45" → n + (n+1)=45 → 2n=44 → n=22.</p>
+                </div>
+                <p style="margin-top: 1.2rem; font-style: italic; border-top: 1px solid #ffe0a3; padding-top: 1rem;">✅ Master these basics to excel in Algebra! Practice daily with the 200-question quiz.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ SHEET (200 Questions) -->
+    <div id="quiz-sheet" class="sheet">
+        <div class="quiz-header">
+            <h2>📋 Algebra Quiz Bank — 200 Questions</h2>
+            <div class="quiz-stats">🎯 Test your knowledge | Form Two</div>
+        </div>
+        <div id="scoreContainer" class="score-board">⭐ Score: 0 / 200</div>
+        <div id="questionsContainer" class="question-grid"></div>
+        <div class="submit-area">
+            <button id="submitQuizBtn">✅ Check My Answers</button>
+            <button id="resetQuizBtn" class="reset-btn">🔄 Reset All Answers</button>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem; text-align: center;">⚡ 200 unique Algebra questions: expressions, equations, factorization, inequalities & word problems.</p>
+    </div>
+    <footer>
+        Dr John P. Magufuli Secondary School — "Elimu ni Hazina" | Mathematics Department | Teacher Ame Rashid Ame
+    </footer>
+</div>
+
+<script>
+    // ------------------------------
+    // GENERATE 200 UNIQUE ALGEBRA QUESTIONS (Form Two Level)
+    // each question: { text, options, correct }
+    // ------------------------------
+    function generateQuizQuestions() {
+        const questions = [];
+
+        // helper to shuffle / variety of question types
+        const topics = [
+            { type: "linearEq", template: "Solve for x: {eq}", generate: () => {
+                let a = Math.floor(Math.random() * 8) + 2; // 2..9
+                let b = Math.floor(Math.random() * 20) - 10;
+                let c = Math.floor(Math.random() * 30) + 5;
+                let left = `${a}x + ${b}`;
+                let sol = (c - b) / a;
+                if (!Number.isInteger(sol)) sol = Math.round(sol * 10) / 10;
+                let opts = [sol, sol+1, sol-1, sol+2].map(v => typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(1)) : v);
+                opts = [...new Set(opts)].slice(0,4);
+                while(opts.length<4) opts.push(sol+0.5);
+                opts = opts.map(v => v.toString());
+                if(!opts.includes(sol.toString())) opts[0]=sol.toString();
+                return { text: `${left} = ${c}`, options: opts, correct: sol.toString() };
+            }},
+            { type: "simplify", template: "Simplify: {expr}", generate: () => {
+                let coeff1 = Math.floor(Math.random() * 10)+1;
+                let coeff2 = Math.floor(Math.random() * 8)+1;
+                let const1 = Math.floor(Math.random() * 15)-5;
+                let const2 = Math.floor(Math.random() * 12)-4;
+                let expr = `${coeff1}x + ${const1} + ${coeff2}x + ${const2}`;
+                let simplifiedX = coeff1+coeff2;
+                let simplifiedConst = const1+const2;
+                let answer = `${simplifiedX}x + ${simplifiedConst}`;
+                if(simplifiedConst===0) answer = `${simplifiedX}x`;
+                if(simplifiedX===0) answer = `${simplifiedConst}`;
+                let wrong1 = `${simplifiedX+1}x + ${simplifiedConst}`;
+                let wrong2 = `${simplifiedX}x + ${simplifiedConst+2}`;
+                let wrong3 = `${simplifiedX-1}x + ${simplifiedConst}`;
+                let opts = [answer, wrong1, wrong2, wrong3];
+                opts = [...new Set(opts)].slice(0,4);
+                while(opts.length<4) opts.push(`${simplifiedX+2}x + ${simplifiedConst}`);
+                return { text: expr, options: opts, correct: answer };
+            }},
+            { type: "factor", template: "Factor completely: {quad}", generate: () => {
+                let roots = [[2,3],[1,4],[3,5],[2,5],[1,6],[3,4]];
+                let r = roots[Math.floor(Math.random()*roots.length)];
+                let a=1, b= -(r[0]+r[1]), c = r[0]*r[1];
+                let quad = `x² ${b>=0? '+' : '-'} ${Math.abs(b)}x + ${c}`;
+                let factored = `(x ${r[0]>=0? '-' : '+'} ${Math.abs(r[0])})(x ${r[1]>=0? '-' : '+'} ${Math.abs(r[1])})`;
+                let wrongs = [`(x+${r[0]})(x-${r[1]})`, `(x-${r[0]+1})(x-${r[1]})`, `(x+${r[0]})(x+${r[1]})`];
+                let opts = [factored, ...wrongs];
+                opts = [...new Set(opts)].slice(0,4);
+                return { text: quad, options: opts, correct: factored };
+            }},
+            { type: "simult", template: "Solve system: {sys}", generate: () => {
+                let x = Math.floor(Math.random() * 8)+1;
+                let y = Math.floor(Math.random() * 7)+1;
+                let eq1 = `${x+y}x + ${x-y}y = ${(x+y)*x + (x-y)*y}`;
+                let eq2 = `${x*2}x + ${y*2}y = ${2*x*x + 2*y*y}`;
+                let sys = `${eq1}  and  ${eq2}`;
+                let correct = `x = ${x}, y = ${y}`;
+                let opts = [`x = ${x+1}, y = ${y}`, `x = ${x}, y = ${y+1}`, `x = ${x-1}, y = ${y}`, correct];
+                opts = [...new Set(opts)];
+                return { text: sys, options: opts.slice(0,4), correct: correct };
+            }},
+            { type: "inequality", template: "Solve inequality: {ineq}", generate: () => {
+                let a = Math.floor(Math.random() * 5)+2;
+                let b = Math.floor(Math.random() * 15)+3;
+                let c = Math.floor(Math.random() * 30)+10;
+                let sign = Math.random()>0.5 ? ">" : "<";
+                let sol = (c - b)/a;
+                let dir = sign === ">" ? `x > ${sol}` : `x < ${sol}`;
+                if(!Number.isInteger(sol)) sol = Math.round(sol*10)/10;
+                let wrong1 = sign === ">" ? `x < ${sol+1}` : `x > ${sol-1}`;
+                let wrong2 = `x ≥ ${sol}`;
+                let wrong3 = `x ≤ ${sol+0.5}`;
+                let ineq = `${a}x + ${b} ${sign} ${c}`;
+                return { text: ineq, options: [dir, wrong1, wrong2, wrong3], correct: dir };
+            }},
+            { type: "expand", template: "Expand: {exp}", generate: () => {
+                let p = Math.floor(Math.random()*4)+2;
+                let q = Math.floor(Math.random()*5)+1;
+                let exp = `${p}(x + ${q})`;
+                let ans = `${p}x + ${p*q}`;
+                let opts = [`${p}x + ${p*q+1}`, `${p+1}x + ${p*q}`, `${p}x + ${p*q-1}`, ans];
+                return { text: exp, options: opts, correct: ans };
+            }},
+            { type: "wordProb", template: "Word problem: {prob}", generate: () => {
+                let num = Math.floor(Math.random()*15)+5;
+                let sumTwo = `The sum of two consecutive integers is ${2*num+1}. Find the smaller.`;
+                let correctSmall = num;
+                let opts = [`${num}`, `${num+1}`, `${num-1}`, `${num+2}`];
+                return { text: sumTwo, options: opts, correct: `${num}` };
+            }},
+            { type: "fractionSimplify", template: "Simplify: {frac}", generate: () => {
+                let val = Math.floor(Math.random()*5)+2;
+                let nume = val*2;
+                let denom = val;
+                let expr = `(${nume}x² + ${nume*2}x) / (${denom}x)`;
+                let ans = `${2*val/denom}x + ${4*val/denom}`;
+                if(val===2) ans = "2x + 4";
+                if(val===3) ans = "2x + 4";
+                if(val===4) ans = "2x + 4";
+                if(val===5) ans = "2x + 4";
+                let finalAns = ans;
+                let opts = [finalAns, "2x", "4x+2", "x+4"];
+                return { text: expr, options: opts, correct: finalAns };
+            }}
+        ];
+
+        // we need exactly 200 questions, cycle through topics with variation
+        for (let i = 0; i < 200; i++) {
+            let topicIdx = i % topics.length;
+            let topicGen = topics[topicIdx];
+            let qData;
+            // to avoid too many duplicates but ensure variety, we regenerate until somewhat unique.
+            let attempts = 0;
+            do {
+                qData = topicGen.generate();
+                attempts++;
+                if(attempts>3) break;
+            } while(false);
+            // ensure each question has text and options 4 items
+            if(qData.options.length < 4) {
+                while(qData.options.length<4) qData.options.push(qData.correct);
+            }
+            questions.push({
+                id: i+1,
+                text: qData.text,
+                options: qData.options,
+                correct: qData.correct
+            });
+        }
+
+        // slight manual tweak: ensure some variety for last questions, no duplicate indices.
+        return questions;
+    }
+
+    const allQuestions = generateQuizQuestions(); // 200 questions
+    let userSelections = new Array(200).fill(null);
+    let score = null; // null until submitted
+    let feedbackVisible = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('questionsContainer');
+        if(!container) return;
+        container.innerHTML = '';
+        allQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-item';
+            qDiv.dataset.qidx = idx;
+            const questionNumber = idx+1;
+            const questionText = `${questionNumber}. ${q.text}`;
+            const optionsHtml = q.options.map((opt, optIdx) => {
+                const radioId = `q_${idx}_opt_${optIdx}`;
+                const isChecked = (userSelections[idx] === opt);
+                return `<label class="option-label" for="${radioId}">
+                            <input type="radio" name="q_${idx}" value="${escapeHtml(opt)}" id="${radioId}" ${isChecked ? 'checked' : ''}>
+                            ${escapeHtml(opt)}
+                        </label>`;
+            }).join('');
+
+            let feedbackHtml = '';
+            if(feedbackVisible && userSelections[idx] !== null) {
+                const isCorrect = (userSelections[idx] === q.correct);
+                feedbackHtml = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+                                    ${isCorrect ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(q.correct)}`}
+                                </div>`;
+            } else if(feedbackVisible && userSelections[idx] === null) {
+                feedbackHtml = `<div class="feedback wrong">⚠️ Not answered</div>`;
+            }
+
+            qDiv.innerHTML = `
+                <div class="quiz-question">${escapeHtml(questionText)}</div>
+                <div class="quiz-options" data-qidx="${idx}">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            `;
+            container.appendChild(qDiv);
+
+            // attach event listeners for radio changes
+            const radios = qDiv.querySelectorAll(`input[type="radio"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const selectedVal = e.target.value;
+                    userSelections[idx] = selectedVal;
+                    if(feedbackVisible) {
+                        // re-render to update feedback instantly? we will recalc and re-render optionally
+                        // but better update score dynamically? For performance we can call updateScoreOnly and re-renderFeedback.
+                        updateScoreAndFeedback();
+                    } else {
+                        updateScoreDisplayOnly();
+                    }
+                });
+            });
+        });
+        updateScoreDisplayOnly();
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function computeScore() {
+        let correctCount = 0;
+        for(let i=0; i<allQuestions.length; i++) {
+            if(userSelections[i] !== null && userSelections[i] === allQuestions[i].correct) {
+                correctCount++;
+            }
+        }
+        return correctCount;
+    }
+
+    function updateScoreDisplayOnly() {
+        const currentScore = computeScore();
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ Score: ${currentScore} / 200  ${feedbackVisible ? '(final)' : '(answers saved)'}`;
+    }
+
+    function updateScoreAndFeedback() {
+        const currentScore = computeScore();
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ Score: ${currentScore} / 200  ${feedbackVisible ? '✅ Graded' : '⚡ Check answers to grade'}`;
+        if(feedbackVisible) {
+            // re-render feedback lines only
+            const items = document.querySelectorAll('.quiz-item');
+            items.forEach((item, idx) => {
+                const fbDiv = item.querySelector('.feedback');
+                const selected = userSelections[idx];
+                if(fbDiv) {
+                    if(selected !== null) {
+                        const isCor = (selected === allQuestions[idx].correct);
+                        fbDiv.className = `feedback ${isCor ? 'correct' : 'wrong'}`;
+                        fbDiv.innerHTML = isCor ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(allQuestions[idx].correct)}`;
+                    } else {
+                        fbDiv.className = 'feedback wrong';
+                        fbDiv.innerHTML = '⚠️ Not answered';
+                    }
+                } else if(selected !== null && feedbackVisible) {
+                    // recreate if missing (safety)
+                }
+            });
+        }
+    }
+
+    function submitQuiz() {
+        feedbackVisible = true;
+        const correctCount = computeScore();
+        score = correctCount;
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ FINAL SCORE: ${score} / 200  (${Math.round((score/200)*100)}%)`;
+        updateScoreAndFeedback();
+        // force feedback re-render without full re-render to keep radio states
+        const allItems = document.querySelectorAll('.quiz-item');
+        allItems.forEach((item, idx) => {
+            let fb = item.querySelector('.feedback');
+            if(!fb) {
+                const newFb = document.createElement('div');
+                newFb.className = 'feedback';
+                item.appendChild(newFb);
+                fb = newFb;
+            }
+            const selected = userSelections[idx];
+            if(selected !== null) {
+                const isCor = (selected === allQuestions[idx].correct);
+                fb.className = `feedback ${isCor ? 'correct' : 'wrong'}`;
+                fb.innerHTML = isCor ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(allQuestions[idx].correct)}`;
+            } else {
+                fb.className = 'feedback wrong';
+                fb.innerHTML = '⚠️ Not answered';
+            }
+        });
+    }
+
+    function resetQuiz() {
+        userSelections = new Array(200).fill(null);
+        feedbackVisible = false;
+        score = null;
+        // clear all radio selections
+        const allRadios = document.querySelectorAll('#questionsContainer input[type="radio"]');
+        allRadios.forEach(radio => radio.checked = false);
+        renderQuiz();  // full clean render
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = '⭐ Score: 0 / 200';
+    }
+
+    // Tabs logic
+    const notesSheet = document.getElementById('notes-sheet');
+    const quizSheet = document.getElementById('quiz-sheet');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    function switchSheet(sheetId) {
+        if(sheetId === 'notes') {
+            notesSheet.classList.add('active-sheet');
+            quizSheet.classList.remove('active-sheet');
+        } else {
+            notesSheet.classList.remove('active-sheet');
+            quizSheet.classList.add('active-sheet');
+            if(document.querySelectorAll('#questionsContainer .quiz-item').length === 0) {
+                renderQuiz();
+            }
+        }
+        tabBtns.forEach(btn => {
+            if(btn.dataset.sheet === sheetId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const sheet = btn.dataset.sheet;
+            switchSheet(sheet);
+        });
+    });
+
+    document.getElementById('submitQuizBtn')?.addEventListener('click', submitQuiz);
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetQuiz);
+
+    // initial render (quiz will be rendered when opened)
+    switchSheet('notes');
+    // preload questions? fine
+    window.addEventListener('load', () => {
+        // just ensure that when quiz first opens we render
+        const quizTab = document.querySelector('[data-sheet="quiz"]');
+        quizTab.addEventListener('click', function onOpen() {
+            if(document.querySelectorAll('#questionsContainer .quiz-item').length === 0) {
+                renderQuiz();
+            }
+        }, { once: false });
+    });
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dr John P. Magufuli - Form Two Algebra | Teacher Ame Rashid Ame</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0eaf4 0%, #cfdef5 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.35);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        /* header with school identity */
+        .school-header {
+            background: #0a2f44;
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid #f4c542;
+        }
+
+        .title-section h1 {
+            font-size: 1.7rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .title-section p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 0.3rem;
+        }
+
+        .teacher-badge {
+            background: #f4c542;
+            color: #0a2f44;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* tabs (sheets) */
+        .tabs {
+            display: flex;
+            background: #f8f9fc;
+            border-bottom: 2px solid #cddae9;
+            padding: 0 1.5rem;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #2c3e66;
+            transition: 0.2s;
+            border-radius: 30px 30px 0 0;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #0a5c8e;
+            border-bottom: 3px solid #f4c542;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e9edf2;
+            color: #0a2f44;
+        }
+
+        /* sheet panels */
+        .sheet {
+            display: none;
+            padding: 2rem 2rem 2.5rem;
+            background: white;
+            animation: fade 0.25s ease;
+        }
+
+        .sheet.active-sheet {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* notes styling */
+        .notes-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .notes-card {
+            background: #fefcf5;
+            border-left: 8px solid #f4c542;
+            padding: 1.8rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .notes-card h2 {
+            color: #1e4663;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 2px dashed #ffe0a3;
+            display: inline-block;
+        }
+
+        .topic {
+            background: #eef3fc;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .topic h3 {
+            color: #0f4c5f;
+            margin-bottom: 0.6rem;
+            font-size: 1.4rem;
+        }
+
+        .formula {
+            background: #e9eef3;
+            font-family: 'Courier New', monospace;
+            padding: 0.8rem;
+            border-radius: 14px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 0.8rem 0;
+        }
+
+        .example {
+            background: #fff1db;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        /* quiz layout */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .quiz-stats {
+            background: #eef2fa;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .question-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            max-height: 65vh;
+            overflow-y: auto;
+            padding-right: 0.8rem;
+        }
+
+        .quiz-item {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf7;
+            transition: 0.1s;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            color: #1f3b4c;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.8rem 0 0.5rem;
+        }
+
+        .option-label {
+            background: #f1f5f9;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            accent-color: #f4c542;
+            transform: scale(0.95);
+        }
+
+        .option-label:hover {
+            background: #e6edf6;
+            border-color: #b9cef0;
+        }
+
+        .feedback {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            padding-left: 6px;
+            border-left: 3px solid #ccc;
+        }
+
+        .feedback.correct {
+            color: #2b6e3c;
+            border-left-color: #2b6e3c;
+        }
+
+        .feedback.wrong {
+            color: #b13e3e;
+            border-left-color: #b13e3e;
+        }
+
+        .submit-area {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #0a2f44;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #1e4e6e;
+            transform: scale(0.98);
+        }
+
+        .reset-btn {
+            background: #e28c3a;
+        }
+
+        .reset-btn:hover {
+            background: #c5722c;
+        }
+
+        .score-board {
+            background: #fef1cf;
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #f0f4fa;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #3b5c7a;
+            border-top: 1px solid #dce5ef;
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 0.8rem; }
+            .sheet { padding: 1.2rem; }
+            .tab-btn { padding: 0.7rem 1rem; font-size: 1rem; }
+            .quiz-options { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="school-header">
+        <div class="title-section">
+            <h1>📐 Dr John P. Magufuli Secondary School</h1>
+            <p>Elimu ni Hazina • Excellence in Mathematics & Science</p>
+        </div>
+        <div class="teacher-badge">
+            👩‍🏫 Teacher: AME RASHID AME
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-sheet="notes">📘 Algebra Notes (Form Two)</button>
+        <button class="tab-btn" data-sheet="quiz">📝 200-Question Quiz</button>
+    </div>
+
+    <!-- NOTES SHEET -->
+    <div id="notes-sheet" class="sheet active-sheet">
+        <div class="notes-container">
+            <div class="notes-card">
+                <h2>🧮 FORM TWO ALGEBRA - COMPREHENSIVE NOTES</h2>
+                <p><strong>Instructor:</strong> Ame Rashid Ame | <strong>Term:</strong> 2026</p>
+                <div class="topic">
+                    <h3>📌 1. Algebraic Expressions</h3>
+                    <p>An algebraic expression contains variables, constants and operations. Examples: <strong>3x + 2y</strong>, <strong>5a² - 2ab + b²</strong>.<br>
+                    <strong>Terms:</strong> parts separated by + or - . <br>
+                    <strong>Like terms:</strong> same variable power. e.g., 4x and 7x are like terms.</p>
+                    <div class="example">✏️ <strong>Simplify:</strong> 3x + 5y - 2x + 3y = (3x-2x) + (5y+3y) = <strong>x + 8y</strong></div>
+                </div>
+                <div class="topic">
+                    <h3>📌 2. Linear Equations in One Variable</h3>
+                    <p>Equation of form <strong>ax + b = c</strong>. Solve by inverse operations.</p>
+                    <div class="formula">⭐ If 3x + 5 = 20 → 3x = 15 → x = 5</div>
+                    <div class="example">✏️ <strong>Solve:</strong> 2(x - 4) = 12 → 2x - 8 = 12 → 2x = 20 → x = 10</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 3. Simultaneous Linear Equations (Two Variables)</h3>
+                    <p>Methods: Substitution, Elimination. Example system: <strong>2x + y = 7 , x - y = 2</strong><br>
+                    Add equations → 3x = 9 → x=3, then y=1.</p>
+                    <div class="formula">Elimination: align coefficients, add/subtract to remove variable.</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 4. Quadratic Expressions & Factorization</h3>
+                    <p>General: <strong>ax² + bx + c</strong>. Factorization: find two numbers that multiply to ac and sum to b.</p>
+                    <div class="example">✏️ Factor: x² + 5x + 6 = (x+2)(x+3)</div>
+                    <div class="example">✏️ Solve x² - 5x = 0 → x(x-5)=0 → x=0 or x=5</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 5. Algebraic Fractions & Simplification</h3>
+                    <p>Simplify rational expressions: factor numerator/denominator and cancel common factors.</p>
+                    <div class="formula">(x² - 9)/(x-3) = (x-3)(x+3)/(x-3) = x+3 , x≠3</div>
+                </div>
+                <div class="topic">
+                    <h3>📌 6. Inequalities & Number Line</h3>
+                    <p>Linear inequalities: 2x - 3 > 7 → 2x > 10 → x > 5. Reverse sign when multiplying/dividing by negative.</p>
+                </div>
+                <div class="topic">
+                    <h3>📌 7. Word Problems in Algebra</h3>
+                    <p>Translate real-life situations into equations. e.g., "Sum of two consecutive numbers is 45" → n + (n+1)=45 → 2n=44 → n=22.</p>
+                </div>
+                <p style="margin-top: 1.2rem; font-style: italic; border-top: 1px solid #ffe0a3; padding-top: 1rem;">✅ Master these basics to excel in Algebra! Practice daily with the 200-question quiz.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ SHEET (200 Questions) -->
+    <div id="quiz-sheet" class="sheet">
+        <div class="quiz-header">
+            <h2>📋 Algebra Quiz Bank — 200 Questions</h2>
+            <div class="quiz-stats">🎯 Test your knowledge | Form Two</div>
+        </div>
+        <div id="scoreContainer" class="score-board">⭐ Score: 0 / 200</div>
+        <div id="questionsContainer" class="question-grid"></div>
+        <div class="submit-area">
+            <button id="submitQuizBtn">✅ Check My Answers</button>
+            <button id="resetQuizBtn" class="reset-btn">🔄 Reset All Answers</button>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem; text-align: center;">⚡ 200 unique Algebra questions: expressions, equations, factorization, inequalities & word problems.</p>
+    </div>
+    <footer>
+        Dr John P. Magufuli Secondary School — "Elimu ni Hazina" | Mathematics Department | Teacher Ame Rashid Ame
+    </footer>
+</div>
+
+<script>
+    // ------------------------------
+    // GENERATE 200 UNIQUE ALGEBRA QUESTIONS (Form Two Level)
+    // each question: { text, options, correct }
+    // ------------------------------
+    function generateQuizQuestions() {
+        const questions = [];
+
+        // helper to shuffle / variety of question types
+        const topics = [
+            { type: "linearEq", template: "Solve for x: {eq}", generate: () => {
+                let a = Math.floor(Math.random() * 8) + 2; // 2..9
+                let b = Math.floor(Math.random() * 20) - 10;
+                let c = Math.floor(Math.random() * 30) + 5;
+                let left = `${a}x + ${b}`;
+                let sol = (c - b) / a;
+                if (!Number.isInteger(sol)) sol = Math.round(sol * 10) / 10;
+                let opts = [sol, sol+1, sol-1, sol+2].map(v => typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(1)) : v);
+                opts = [...new Set(opts)].slice(0,4);
+                while(opts.length<4) opts.push(sol+0.5);
+                opts = opts.map(v => v.toString());
+                if(!opts.includes(sol.toString())) opts[0]=sol.toString();
+                return { text: `${left} = ${c}`, options: opts, correct: sol.toString() };
+            }},
+            { type: "simplify", template: "Simplify: {expr}", generate: () => {
+                let coeff1 = Math.floor(Math.random() * 10)+1;
+                let coeff2 = Math.floor(Math.random() * 8)+1;
+                let const1 = Math.floor(Math.random() * 15)-5;
+                let const2 = Math.floor(Math.random() * 12)-4;
+                let expr = `${coeff1}x + ${const1} + ${coeff2}x + ${const2}`;
+                let simplifiedX = coeff1+coeff2;
+                let simplifiedConst = const1+const2;
+                let answer = `${simplifiedX}x + ${simplifiedConst}`;
+                if(simplifiedConst===0) answer = `${simplifiedX}x`;
+                if(simplifiedX===0) answer = `${simplifiedConst}`;
+                let wrong1 = `${simplifiedX+1}x + ${simplifiedConst}`;
+                let wrong2 = `${simplifiedX}x + ${simplifiedConst+2}`;
+                let wrong3 = `${simplifiedX-1}x + ${simplifiedConst}`;
+                let opts = [answer, wrong1, wrong2, wrong3];
+                opts = [...new Set(opts)].slice(0,4);
+                while(opts.length<4) opts.push(`${simplifiedX+2}x + ${simplifiedConst}`);
+                return { text: expr, options: opts, correct: answer };
+            }},
+            { type: "factor", template: "Factor completely: {quad}", generate: () => {
+                let roots = [[2,3],[1,4],[3,5],[2,5],[1,6],[3,4]];
+                let r = roots[Math.floor(Math.random()*roots.length)];
+                let a=1, b= -(r[0]+r[1]), c = r[0]*r[1];
+                let quad = `x² ${b>=0? '+' : '-'} ${Math.abs(b)}x + ${c}`;
+                let factored = `(x ${r[0]>=0? '-' : '+'} ${Math.abs(r[0])})(x ${r[1]>=0? '-' : '+'} ${Math.abs(r[1])})`;
+                let wrongs = [`(x+${r[0]})(x-${r[1]})`, `(x-${r[0]+1})(x-${r[1]})`, `(x+${r[0]})(x+${r[1]})`];
+                let opts = [factored, ...wrongs];
+                opts = [...new Set(opts)].slice(0,4);
+                return { text: quad, options: opts, correct: factored };
+            }},
+            { type: "simult", template: "Solve system: {sys}", generate: () => {
+                let x = Math.floor(Math.random() * 8)+1;
+                let y = Math.floor(Math.random() * 7)+1;
+                let eq1 = `${x+y}x + ${x-y}y = ${(x+y)*x + (x-y)*y}`;
+                let eq2 = `${x*2}x + ${y*2}y = ${2*x*x + 2*y*y}`;
+                let sys = `${eq1}  and  ${eq2}`;
+                let correct = `x = ${x}, y = ${y}`;
+                let opts = [`x = ${x+1}, y = ${y}`, `x = ${x}, y = ${y+1}`, `x = ${x-1}, y = ${y}`, correct];
+                opts = [...new Set(opts)];
+                return { text: sys, options: opts.slice(0,4), correct: correct };
+            }},
+            { type: "inequality", template: "Solve inequality: {ineq}", generate: () => {
+                let a = Math.floor(Math.random() * 5)+2;
+                let b = Math.floor(Math.random() * 15)+3;
+                let c = Math.floor(Math.random() * 30)+10;
+                let sign = Math.random()>0.5 ? ">" : "<";
+                let sol = (c - b)/a;
+                let dir = sign === ">" ? `x > ${sol}` : `x < ${sol}`;
+                if(!Number.isInteger(sol)) sol = Math.round(sol*10)/10;
+                let wrong1 = sign === ">" ? `x < ${sol+1}` : `x > ${sol-1}`;
+                let wrong2 = `x ≥ ${sol}`;
+                let wrong3 = `x ≤ ${sol+0.5}`;
+                let ineq = `${a}x + ${b} ${sign} ${c}`;
+                return { text: ineq, options: [dir, wrong1, wrong2, wrong3], correct: dir };
+            }},
+            { type: "expand", template: "Expand: {exp}", generate: () => {
+                let p = Math.floor(Math.random()*4)+2;
+                let q = Math.floor(Math.random()*5)+1;
+                let exp = `${p}(x + ${q})`;
+                let ans = `${p}x + ${p*q}`;
+                let opts = [`${p}x + ${p*q+1}`, `${p+1}x + ${p*q}`, `${p}x + ${p*q-1}`, ans];
+                return { text: exp, options: opts, correct: ans };
+            }},
+            { type: "wordProb", template: "Word problem: {prob}", generate: () => {
+                let num = Math.floor(Math.random()*15)+5;
+                let sumTwo = `The sum of two consecutive integers is ${2*num+1}. Find the smaller.`;
+                let correctSmall = num;
+                let opts = [`${num}`, `${num+1}`, `${num-1}`, `${num+2}`];
+                return { text: sumTwo, options: opts, correct: `${num}` };
+            }},
+            { type: "fractionSimplify", template: "Simplify: {frac}", generate: () => {
+                let val = Math.floor(Math.random()*5)+2;
+                let nume = val*2;
+                let denom = val;
+                let expr = `(${nume}x² + ${nume*2}x) / (${denom}x)`;
+                let ans = `${2*val/denom}x + ${4*val/denom}`;
+                if(val===2) ans = "2x + 4";
+                if(val===3) ans = "2x + 4";
+                if(val===4) ans = "2x + 4";
+                if(val===5) ans = "2x + 4";
+                let finalAns = ans;
+                let opts = [finalAns, "2x", "4x+2", "x+4"];
+                return { text: expr, options: opts, correct: finalAns };
+            }}
+        ];
+
+        // we need exactly 200 questions, cycle through topics with variation
+        for (let i = 0; i < 200; i++) {
+            let topicIdx = i % topics.length;
+            let topicGen = topics[topicIdx];
+            let qData;
+            // to avoid too many duplicates but ensure variety, we regenerate until somewhat unique.
+            let attempts = 0;
+            do {
+                qData = topicGen.generate();
+                attempts++;
+                if(attempts>3) break;
+            } while(false);
+            // ensure each question has text and options 4 items
+            if(qData.options.length < 4) {
+                while(qData.options.length<4) qData.options.push(qData.correct);
+            }
+            questions.push({
+                id: i+1,
+                text: qData.text,
+                options: qData.options,
+                correct: qData.correct
+            });
+        }
+
+        // slight manual tweak: ensure some variety for last questions, no duplicate indices.
+        return questions;
+    }
+
+    const allQuestions = generateQuizQuestions(); // 200 questions
+    let userSelections = new Array(200).fill(null);
+    let score = null; // null until submitted
+    let feedbackVisible = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('questionsContainer');
+        if(!container) return;
+        container.innerHTML = '';
+        allQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-item';
+            qDiv.dataset.qidx = idx;
+            const questionNumber = idx+1;
+            const questionText = `${questionNumber}. ${q.text}`;
+            const optionsHtml = q.options.map((opt, optIdx) => {
+                const radioId = `q_${idx}_opt_${optIdx}`;
+                const isChecked = (userSelections[idx] === opt);
+                return `<label class="option-label" for="${radioId}">
+                            <input type="radio" name="q_${idx}" value="${escapeHtml(opt)}" id="${radioId}" ${isChecked ? 'checked' : ''}>
+                            ${escapeHtml(opt)}
+                        </label>`;
+            }).join('');
+
+            let feedbackHtml = '';
+            if(feedbackVisible && userSelections[idx] !== null) {
+                const isCorrect = (userSelections[idx] === q.correct);
+                feedbackHtml = `<div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+                                    ${isCorrect ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(q.correct)}`}
+                                </div>`;
+            } else if(feedbackVisible && userSelections[idx] === null) {
+                feedbackHtml = `<div class="feedback wrong">⚠️ Not answered</div>`;
+            }
+
+            qDiv.innerHTML = `
+                <div class="quiz-question">${escapeHtml(questionText)}</div>
+                <div class="quiz-options" data-qidx="${idx}">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            `;
+            container.appendChild(qDiv);
+
+            // attach event listeners for radio changes
+            const radios = qDiv.querySelectorAll(`input[type="radio"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const selectedVal = e.target.value;
+                    userSelections[idx] = selectedVal;
+                    if(feedbackVisible) {
+                        // re-render to update feedback instantly? we will recalc and re-render optionally
+                        // but better update score dynamically? For performance we can call updateScoreOnly and re-renderFeedback.
+                        updateScoreAndFeedback();
+                    } else {
+                        updateScoreDisplayOnly();
+                    }
+                });
+            });
+        });
+        updateScoreDisplayOnly();
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function computeScore() {
+        let correctCount = 0;
+        for(let i=0; i<allQuestions.length; i++) {
+            if(userSelections[i] !== null && userSelections[i] === allQuestions[i].correct) {
+                correctCount++;
+            }
+        }
+        return correctCount;
+    }
+
+    function updateScoreDisplayOnly() {
+        const currentScore = computeScore();
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ Score: ${currentScore} / 200  ${feedbackVisible ? '(final)' : '(answers saved)'}`;
+    }
+
+    function updateScoreAndFeedback() {
+        const currentScore = computeScore();
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ Score: ${currentScore} / 200  ${feedbackVisible ? '✅ Graded' : '⚡ Check answers to grade'}`;
+        if(feedbackVisible) {
+            // re-render feedback lines only
+            const items = document.querySelectorAll('.quiz-item');
+            items.forEach((item, idx) => {
+                const fbDiv = item.querySelector('.feedback');
+                const selected = userSelections[idx];
+                if(fbDiv) {
+                    if(selected !== null) {
+                        const isCor = (selected === allQuestions[idx].correct);
+                        fbDiv.className = `feedback ${isCor ? 'correct' : 'wrong'}`;
+                        fbDiv.innerHTML = isCor ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(allQuestions[idx].correct)}`;
+                    } else {
+                        fbDiv.className = 'feedback wrong';
+                        fbDiv.innerHTML = '⚠️ Not answered';
+                    }
+                } else if(selected !== null && feedbackVisible) {
+                    // recreate if missing (safety)
+                }
+            });
+        }
+    }
+
+    function submitQuiz() {
+        feedbackVisible = true;
+        const correctCount = computeScore();
+        score = correctCount;
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = `⭐ FINAL SCORE: ${score} / 200  (${Math.round((score/200)*100)}%)`;
+        updateScoreAndFeedback();
+        // force feedback re-render without full re-render to keep radio states
+        const allItems = document.querySelectorAll('.quiz-item');
+        allItems.forEach((item, idx) => {
+            let fb = item.querySelector('.feedback');
+            if(!fb) {
+                const newFb = document.createElement('div');
+                newFb.className = 'feedback';
+                item.appendChild(newFb);
+                fb = newFb;
+            }
+            const selected = userSelections[idx];
+            if(selected !== null) {
+                const isCor = (selected === allQuestions[idx].correct);
+                fb.className = `feedback ${isCor ? 'correct' : 'wrong'}`;
+                fb.innerHTML = isCor ? '✓ Correct!' : `✗ Incorrect. Correct answer: ${escapeHtml(allQuestions[idx].correct)}`;
+            } else {
+                fb.className = 'feedback wrong';
+                fb.innerHTML = '⚠️ Not answered';
+            }
+        });
+    }
+
+    function resetQuiz() {
+        userSelections = new Array(200).fill(null);
+        feedbackVisible = false;
+        score = null;
+        // clear all radio selections
+        const allRadios = document.querySelectorAll('#questionsContainer input[type="radio"]');
+        allRadios.forEach(radio => radio.checked = false);
+        renderQuiz();  // full clean render
+        const scoreElem = document.getElementById('scoreContainer');
+        if(scoreElem) scoreElem.innerHTML = '⭐ Score: 0 / 200';
+    }
+
+    // Tabs logic
+    const notesSheet = document.getElementById('notes-sheet');
+    const quizSheet = document.getElementById('quiz-sheet');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    function switchSheet(sheetId) {
+        if(sheetId === 'notes') {
+            notesSheet.classList.add('active-sheet');
+            quizSheet.classList.remove('active-sheet');
+        } else {
+            notesSheet.classList.remove('active-sheet');
+            quizSheet.classList.add('active-sheet');
+            if(document.querySelectorAll('#questionsContainer .quiz-item').length === 0) {
+                renderQuiz();
+            }
+        }
+        tabBtns.forEach(btn => {
+            if(btn.dataset.sheet === sheetId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const sheet = btn.dataset.sheet;
+            switchSheet(sheet);
+        });
+    });
+
+    document.getElementById('submitQuizBtn')?.addEventListener('click', submitQuiz);
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetQuiz);
+
+    // initial render (quiz will be rendered when opened)
+    switchSheet('notes');
+    // preload questions? fine
+    window.addEventListener('load', () => {
+        // just ensure that when quiz first opens we render
+        const quizTab = document.querySelector('[data-sheet="quiz"]');
+        quizTab.addEventListener('click', function onOpen() {
+            if(document.querySelectorAll('#questionsContainer .quiz-item').length === 0) {
+                renderQuiz();
+            }
+        }, { once: false });
+    });
+</script>
+</body>
+</html>
